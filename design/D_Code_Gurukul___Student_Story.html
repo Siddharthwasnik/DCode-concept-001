@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D&#39;Code Gurukul — Student Story</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e1fde6fcdd319bcd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'charcoal': '#121210',
+        'off-white': '#EDEDE8',
+        'muted-grey': '#8C8E88',
+        'gold-accent': '#C9A15F',
+        'primary': '#EDEDE8',
+        'on-primary': '#121210',
+        'secondary': '#C9A15F',
+        'on-secondary': '#121210',
+        'surface': '#121210',
+        'on-surface': '#EDEDE8',
+        'surface-container-low': '#181815',
+        'surface-container': '#1E1E1A',
+        'surface-container-high': '#272722',
+        'on-surface-variant': '#8C8E88',
+        'outline': '#34342E',
+        'outline-variant': '#242420',
+        'gold-tint': '#281900',
+        'on-gold-tint': '#EBC07B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-lg': '112px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'chapter-shift': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'chapter-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'chapter-shift': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-gold-accent selection:text-on-secondary overflow-x-hidden">
+
+  <!-- Subtle Film Grain Overlay -->
+  <svg class="pointer-events-none fixed inset-0 z-50 w-full h-full opacity-5" aria-hidden="true">
+    <filter id="gurukul-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gurukul-grain)"></rect>
+  </svg>
+
+  <!-- Top Navigation Header (Shell Parity with Landing Page) -->
+  <header class="fixed top-0 left-0 right-0 z-30 bg-surface/80 border-b border-outline-variant/40">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Wordmark with Spiral O -->
+      <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html" class="inline-flex items-center gap-gutter-xs text-on-surface hover:text-gold-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent" aria-label="D&#39;Code Gurukul Home">
+        <svg viewBox="0 0 210 24" class="h-4 w-auto fill-current" aria-hidden="true">
+          <text x="0" y="18" font-family="&#39;Barlow Condensed&#39;, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">D&#39;C</text>
+          <path d="M27 12c0-4.2 3.1-7.2 7-7.2 3.9 0 6.8 2.9 6.8 6.8 0 3.5-2.5 6.1-5.8 6.1-2.9 0-5.1-2-5.1-4.6 0-2.3 1.7-4 3.9-4 1.8 0 3.1 1.2 3.1 2.8 0 1.3-1 2.3-2.3 2.3-1 0-1.8-.7-1.8-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <text x="44" y="18" font-family="&#39;Barlow Condensed&#39;, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">DE GURUKUL</text>
+        </svg>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#parampara" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">About</span>
+        </a>
+        <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#adhikari" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Programs</span>
+        </a>
+        <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#viveka" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Mentors</span>
+        </a>
+        <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#process" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Process</span>
+        </a>
+      </nav>
+
+      <!-- Right Controls: Sound Toggle + Join Gurukul CTA -->
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button id="sound-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle ambient sound" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface border border-outline rounded-sm transition-colors duration-state-change ease-state-change hover:border-gold-accent hover:text-gold-accent focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+          <span id="sound-toggle-icon" class="material-symbols-outlined text-body-lg">volume_off</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#prashna" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-md bg-primary text-on-primary pl-gutter-md pr-gutter-xs py-gutter-xs rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-accent hover:text-on-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+          <span data-design-text-token="label-lg">Join Gurukul</span>
+          <span class="inline-flex items-center justify-center w-7 h-7 bg-charcoal text-off-white rounded-xs" aria-hidden="true">
+            <span class="material-symbols-outlined text-body-md">north_east</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-section-lg">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-2xl">
+
+      <!-- Top Back Link & Track Eyebrow -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+        <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#testimonials" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Gurukul</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-accent" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">[Track Placeholder] · Student Story</span>
+        </div>
+      </div>
+
+      <!-- Main Split Layout: Video on Left, Experience on Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+
+        <!-- LEFT COLUMN: Video & Student Summary (Sticky on Desktop) -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+          <div class="bg-surface-container-low border border-outline rounded-md overflow-hidden">
+            <!-- Video Frame Placeholder -->
+            <div class="relative aspect-video bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center p-gutter-lg overflow-hidden">
+              <svg viewBox="0 0 320 180" class="pointer-events-none absolute inset-0 w-full h-full text-outline opacity-50" fill="none" stroke="currentColor" stroke-width="0.75" aria-hidden="true">
+                <circle cx="160" cy="90" r="64"></circle>
+                <circle cx="160" cy="90" r="42"></circle>
+                <line x1="60" y1="90" x2="260" y2="90"></line>
+                <line x1="160" y1="16" x2="160" y2="164"></line>
+              </svg>
+              <button id="story-video-toggle" type="button" aria-label="Play student story video" aria-pressed="false" class="relative z-10 inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface/90 border border-gold-accent text-gold-accent hover:bg-gold-accent hover:text-on-secondary transition-colors duration-state-change focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+                <span id="story-video-icon" class="material-symbols-outlined text-headline-md">play_arrow</span>
+              </button>
+              <span id="story-video-status" data-design-text-token="label-sm" class="relative z-10 mt-gutter-md font-mono text-label-sm text-on-surface-variant uppercase">
+                [ Student Story Video Placeholder ]
+              </span>
+              <span data-design-text-token="mono-md" class="absolute bottom-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs bg-surface/90 border border-outline rounded-xs font-mono text-mono-md text-on-surface tabular-nums">
+                [00:00]
+              </span>
+            </div>
+
+            <!-- Student Identity & Outcome Summary -->
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface uppercase">
+                    [Student Name]
+                  </h2>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">
+                    [Track] · [Cohort Placeholder]
+                  </span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+                  [City Placeholder]
+                </span>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant italic text-pretty border-l border-gold-accent pl-gutter-md">
+                &#34;[One-line student outcome quote placeholder — replace with verified quote.]&#34;
+              </p>
+
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+                  Ready to begin?
+                </span>
+                <!-- COMPONENT: button-primary -->
+                <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#prashna" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-md bg-primary text-on-primary pl-gutter-md pr-gutter-xs py-gutter-xs rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-accent hover:text-on-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+                  <span data-design-text-token="label-lg">Join Gurukul</span>
+                  <span class="inline-flex items-center justify-center w-7 h-7 bg-charcoal text-off-white rounded-xs" aria-hidden="true">
+                    <span class="material-symbols-outlined text-body-md">north_east</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: Student's Experience (Before, During, After, Projects) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-2xl">
+          <div class="flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">
+              Shishya Journey · [Track Placeholder]
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance">
+              [Student Name]: From [Starting Point] to [Outcome]
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              [Brief two-line overview placeholder summarizing the learner&#39;s background, discipline at the gurukul, and engineering growth.]
+            </p>
+          </div>
+
+          <!-- 01. BEFORE -->
+          <section aria-labelledby="story-before-heading" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">01 · Before Gurukul</span>
+              <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">history</span>
+            </div>
+            <h2 id="story-before-heading" data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface uppercase">
+              Where the Journey Started
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              [Before placeholder — describe the student&#39;s prior background, self-study obstacles, or gaps in foundational systems understanding before joining.]
+            </p>
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md text-gold-accent shrink-0" aria-hidden="true">remove</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">[Starting skill level / background placeholder]</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md text-gold-accent shrink-0" aria-hidden="true">remove</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">[Primary bottleneck before joining placeholder]</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 02. DURING -->
+          <section aria-labelledby="story-during-heading" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">02 · During Gurukul</span>
+              <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">construction</span>
+            </div>
+            <h2 id="story-during-heading" data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface uppercase">
+              Daily Practice &amp; Mentorship
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              [During placeholder — describe the daily build blocks, Socratic code reviews with acharyas, and how the student worked through hard engineering problems.]
+            </p>
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md text-gold-accent shrink-0" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">[Daily studio cadence &amp; milestone placeholder]</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md text-gold-accent shrink-0" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">[Key turning point in Socratic review placeholder]</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 03. AFTER -->
+          <section aria-labelledby="story-after-heading" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">03 · After Gurukul</span>
+              <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">north_east</span>
+            </div>
+            <h2 id="story-after-heading" data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface uppercase">
+              The Craft Today
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              [After placeholder — describe what the student builds today, how their engineering judgment changed, and their advice to incoming learners.]
+            </p>
+          </section>
+
+          <!-- 04. PROJECTS -->
+          <section aria-labelledby="story-projects-heading" class="flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">04 · Projects Built</span>
+                <h2 id="story-projects-heading" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+                  Systems Shipped in Cohort
+                </h2>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <!-- Project 1 -->
+              <article class="bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+                <div class="aspect-video w-full overflow-hidden border-b border-outline-variant bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj-0jg6CdZF0QUuM4S_XrH4IuanGlShJEdx8YJXn6lt6V-hcb8RcQkvkIOSl7urL7Hy41s3CMK57xb32oMkMAGZZWZJURX1rGI_829rhTP8g9lwW_8EkuHPgtyeJFepo_Ub6nGWwP7RsJ8T5qhKWvneGKQn9YSb8pc8jQfHB5HaaaUPawANKU31FrE3Kmi17riaIFtZolDE-KHByNy77y3ce_30uyMydJaaZTUf1YghMYBda8" alt="Architectural schematic of student project one" class="w-full h-full object-cover" data-stitch-original-src="e6fa809dd2dfb3f2===../../images/project_web.jpg">
+                </div>
+                <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Project 01 · [Track]</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Project Title Placeholder]</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                      [Problem &amp; architecture summary placeholder.]
+                    </p>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline rounded-xs font-mono text-label-sm text-on-surface">[Tech 1]</span>
+                      <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline rounded-xs font-mono text-label-sm text-on-surface">[Tech 2]</span>
+                      <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline rounded-xs font-mono text-label-sm text-on-surface">[Tech 3]</span>
+                    </div>
+                  </div>
+                  <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">What Was Learned</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                      [Key engineering lesson placeholder.]
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 2 -->
+              <article class="bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+                <div class="aspect-video w-full overflow-hidden border-b border-outline-variant bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAILfG8E8i-8YwdJGQECYajTIPw5V0d61If4Nb1KYYw0G-4x7i9jslfBX2aUkSINNj2E-k6sRwxX1iJpYoU5sKzbvzQYOUFW7ytLRdJOoaSvJigi68BIlYgByW3KKXGKZDM4xxLouJPsKlspYpxyH8Z-68RXax-V-hwLPc8KYhoQrUViW8fG6Tx3Iyl7WKf_RE82sBwRYaue9F3OIIll3Ibfze7XLzzFAO-EWqyhtEGz8poqTBj" alt="Architectural schematic of student project two" class="w-full h-full object-cover" data-stitch-original-src="af91db0603cd1427===../../images/project_data.jpg">
+                </div>
+                <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Project 02 · [Track]</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Project Title Placeholder]</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                      [Problem &amp; architecture summary placeholder.]
+                    </p>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline rounded-xs font-mono text-label-sm text-on-surface">[Tech 1]</span>
+                      <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline rounded-xs font-mono text-label-sm text-on-surface">[Tech 2]</span>
+                      <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline rounded-xs font-mono text-label-sm text-on-surface">[Tech 3]</span>
+                    </div>
+                  </div>
+                  <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">What Was Learned</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                      [Key engineering lesson placeholder.]
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Bottom Actions -->
+          <div class="pt-gutter-xl border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#testimonials" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Back to All Stories</span>
+            </a>
+
+            <!-- COMPONENT: button-primary -->
+            <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#prashna" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-md bg-primary text-on-primary pl-gutter-md pr-gutter-xs py-gutter-xs rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-accent hover:text-on-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span data-design-text-token="label-lg">Join Gurukul</span>
+              <span class="inline-flex items-center justify-center w-7 h-7 bg-charcoal text-off-white rounded-xs" aria-hidden="true">
+                <span class="material-symbols-outlined text-body-md">north_east</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Architectural Footer (Shell Parity) -->
+  <footer class="border-t border-outline-variant bg-surface py-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-2xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-2xl border-b border-outline-variant">
+        <div class="md:col-span-5 flex flex-col items-start gap-gutter-lg">
+          <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html" class="inline-flex items-center text-on-surface hover:text-gold-accent transition-colors duration-state-change" aria-label="D&#39;Code Gurukul Home">
+            <svg viewBox="0 0 210 24" class="h-5 w-auto fill-current" aria-hidden="true">
+              <text x="0" y="18" font-family="&#39;Barlow Condensed&#39;, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">D&#39;C</text>
+              <path d="M27 12c0-4.2 3.1-7.2 7-7.2 3.9 0 6.8 2.9 6.8 6.8 0 3.5-2.5 6.1-5.8 6.1-2.9 0-5.1-2-5.1-4.6 0-2.3 1.7-4 3.9-4 1.8 0 3.1 1.2 3.1 2.8 0 1.3-1 2.3-2.3 2.3-1 0-1.8-.7-1.8-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <text x="44" y="18" font-family="&#39;Barlow Condensed&#39;, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">DE GURUKUL</text>
+            </svg>
+          </a>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+            Ancient gurukul discipline meets modern engineering craft. Cohorts in Web Development, Data Science, and AI/ML.
+          </p>
+          <!-- COMPONENT: button-primary -->
+          <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#prashna" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-md bg-primary text-on-primary pl-gutter-md pr-gutter-xs py-gutter-xs rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-accent hover:text-on-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+            <span data-design-text-token="label-lg">Join Gurukul</span>
+            <span class="inline-flex items-center justify-center w-7 h-7 bg-charcoal text-off-white rounded-xs" aria-hidden="true">
+              <span class="material-symbols-outlined text-body-md">north_east</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Explore</span>
+          <nav aria-label="Footer navigation" class="flex flex-col gap-gutter-sm">
+            <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#parampara" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"><span data-design-text-token="label-lg">About</span></a>
+            <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#adhikari" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"><span data-design-text-token="label-lg">Programs</span></a>
+            <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#viveka" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"><span data-design-text-token="label-lg">Mentors</span></a>
+            <a href="../dcode-gurukul-landing/DCodeGurukulLanding.html#process" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"><span data-design-text-token="label-lg">Process</span></a>
+          </nav>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Contact</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="mailto:admissions@dcodegurukul.in" class="font-body text-body-md text-on-surface hover:text-gold-accent transition-colors duration-state-change"><span data-design-text-token="body-md">admissions@dcodegurukul.in</span></a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Bengaluru · Live Global Studio</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Socials</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change"><span data-design-text-token="label-lg">YouTube</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span></a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change"><span data-design-text-token="label-lg">GitHub</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change"><span data-design-text-token="label-lg">LinkedIn</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">© 2027 D&#39;Code Gurukul · All Rights Reserved</span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">Discipline · Inquiry · Craft</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var soundBtn = document.getElementById('sound-toggle-btn');
+      var soundIcon = document.getElementById('sound-toggle-icon');
+      var isSoundOn = false;
+
+      if (soundBtn && soundIcon) {
+        soundBtn.addEventListener('click', function () {
+          isSoundOn = !isSoundOn;
+          soundBtn.setAttribute('aria-pressed', String(isSoundOn));
+          soundIcon.textContent = isSoundOn ? 'volume_up' : 'volume_off';
+        });
+      }
+
+      var videoBtn = document.getElementById('story-video-toggle');
+      var videoIcon = document.getElementById('story-video-icon');
+      var videoStatus = document.getElementById('story-video-status');
+      var isPlaying = false;
+
+      if (videoBtn && videoIcon && videoStatus) {
+        videoBtn.addEventListener('click', function () {
+          isPlaying = !isPlaying;
+          videoBtn.setAttribute('aria-pressed', String(isPlaying));
+          videoIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+          videoStatus.textContent = isPlaying ? '[ Playing Student Story Placeholder ]' : '[ Student Story Video Placeholder ]';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

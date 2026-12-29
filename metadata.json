@@ -1,0 +1,6 @@
+{
+  "name": "D'Code Gurukul",
+  "description": "Ancient discipline meets modern engineering craft. Mastery-driven cohorts in Web Development, Data Science, and AI/ML.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

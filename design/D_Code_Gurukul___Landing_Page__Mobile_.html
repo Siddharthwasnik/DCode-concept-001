@@ -1,0 +1,1741 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D&#39;Code Gurukul — Ancient Discipline Meets Modern Engineering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e1fde6fcdd319bcd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'charcoal': '#121210',
+        'off-white': '#EDEDE8',
+        'muted-grey': '#8C8E88',
+        'gold-accent': '#C9A15F',
+        'primary': '#EDEDE8',
+        'on-primary': '#121210',
+        'secondary': '#C9A15F',
+        'on-secondary': '#121210',
+        'surface': '#121210',
+        'on-surface': '#EDEDE8',
+        'surface-container-low': '#181815',
+        'surface-container': '#1E1E1A',
+        'surface-container-high': '#272722',
+        'on-surface-variant': '#8C8E88',
+        'outline': '#34342E',
+        'outline-variant': '#242420',
+        'gold-tint': '#281900',
+        'on-gold-tint': '#EBC07B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-lg': '112px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'chapter-shift': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'chapter-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'chapter-shift': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-scrim {
+      background: linear-gradient(180deg, rgba(18, 18, 16, 0.72) 0%, rgba(18, 18, 16, 0.35) 45%, rgba(18, 18, 16, 0.25) 70%, rgba(18, 18, 16, 0.92) 100%);
+    }
+    .chapter-dot-active {
+      background-color: #C9A15F;
+      border-color: #C9A15F;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-gold-accent selection:text-on-secondary overflow-x-hidden">
+
+  <!-- Subtle Film Grain Overlay (SVG Turbulence, no data:image URI) -->
+  <svg class="pointer-events-none fixed inset-0 z-50 w-full h-full opacity-5" aria-hidden="true">
+    <filter id="gurukul-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gurukul-grain)"></rect>
+  </svg>
+
+  <!-- Mobile Top Navigation Header + Thin Chapter Progress Bar -->
+  <header class="fixed top-0 left-0 right-0 z-30 bg-surface/90 border-b border-outline-variant/40">
+    <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+      <!-- Brand Wordmark with Spiral O -->
+      <a href="#torana" class="inline-flex items-center text-on-surface hover:text-gold-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent" aria-label="D&#39;Code Gurukul Home">
+        <svg viewBox="0 0 210 24" class="h-4 w-auto fill-current" aria-hidden="true">
+          <text x="0" y="18" font-family="&#39;Barlow Condensed&#39;, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">D&#39;C</text>
+          <path d="M27 12c0-4.2 3.1-7.2 7-7.2 3.9 0 6.8 2.9 6.8 6.8 0 3.5-2.5 6.1-5.8 6.1-2.9 0-5.1-2-5.1-4.6 0-2.3 1.7-4 3.9-4 1.8 0 3.1 1.2 3.1 2.8 0 1.3-1 2.3-2.3 2.3-1 0-1.8-.7-1.8-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <text x="44" y="18" font-family="&#39;Barlow Condensed&#39;, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">DE GURUKUL</text>
+        </svg>
+      </a>
+
+      <!-- Right Controls: Sound Toggle + Join Gurukul CTA -->
+      <div class="flex items-center gap-gutter-xs">
+        <!-- COMPONENT: button-icon -->
+        <button id="sound-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle ambient sound" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface border border-outline rounded-sm transition-colors duration-state-change ease-state-change hover:border-gold-accent hover:text-gold-accent focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+          <span id="sound-toggle-icon" class="material-symbols-outlined text-body-lg">volume_off</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="#prashna" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary pl-gutter-sm pr-gutter-xs py-gutter-xs rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-accent hover:text-on-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+          <span data-design-text-token="label-lg">Join Gurukul</span>
+          <span class="inline-flex items-center justify-center w-7 h-7 bg-charcoal text-off-white rounded-xs" aria-hidden="true">
+            <span class="material-symbols-outlined text-body-md">north_east</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Thin Chapter Progress Bar (Mobile Chapter Rail Replacement) -->
+    <div class="px-gutter-md py-gutter-xs bg-surface/95 border-t border-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+      <span id="mobile-chapter-label" data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">01 Torana</span>
+      <div class="flex-1 h-0.5 bg-outline-variant overflow-hidden rounded-full" aria-hidden="true">
+        <div id="mobile-chapter-progress" class="h-full bg-gold-accent w-1/5"></div>
+      </div>
+      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">05</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- CHAPTER 01: TORANA (HERO) -->
+    <section id="torana" data-chapter="torana" class="relative min-h-screen flex flex-col justify-between pt-24 pb-0 overflow-hidden bg-surface">
+      <!-- 3D Sanctum & Glowing Manuscript Pedestal Background -->
+      <div class="absolute inset-0 z-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPU9ZcxEx-StIDF1DD4XZCmoOUnCsVtiSbn3H_Yf2nib69AQ2KzjdZ2nMBtDBS5CeZrDy0WY_T6mShoFDWE7nuaieqzDqxavvO8uz9bKfWbJcWhF3sXK4JL5p9DenuTzzL9drwHDUWlxT5QRpVVK2TvVwk-OVcJXi-wA-dtu4t8j1ppPthhg60bKqu5reYwr1ddassjM5Cu10RvCzhCdB-UaedIF68cnvUtheM38SpVJGNwB0w" alt="Dark stone temple sanctum with a glowing golden manuscript on a stepped pedestal" class="w-full h-full object-cover object-center opacity-90" data-stitch-original-src="4a0ce258d47779b1===../../images/hero_sanctum.jpg">
+        <div class="absolute inset-0 hero-scrim"></div>
+      </div>
+
+      <!-- Center Hero Content: Wireframe Globe + Intro Copy -->
+      <div class="relative z-10 max-w-2xl mx-auto px-gutter-lg pt-gutter-2xl flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Wireframe Globe Icon -->
+        <svg viewBox="0 0 64 36" class="w-14 h-8 text-on-surface" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <ellipse cx="32" cy="18" rx="26" ry="13"></ellipse>
+          <ellipse cx="32" cy="18" rx="16" ry="13"></ellipse>
+          <ellipse cx="32" cy="18" rx="6" ry="13"></ellipse>
+          <line x1="6" y1="18" x2="58" y2="18"></line>
+          <path d="M10 11.5 Q32 15 54 11.5"></path>
+          <path d="M10 24.5 Q32 21 54 24.5"></path>
+        </svg>
+
+        <div class="flex flex-col gap-gutter-md max-w-md">
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            We craft mastery-driven coding and engineering experiences that finally match the ambition behind them.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            For driven builders and future founders whose craft hasn&#39;t caught up to what they want to build.
+          </p>
+        </div>
+      </div>
+
+      <!-- Spacer allowing the glowing manuscript pedestal in hero_sanctum.jpg to breathe -->
+      <div class="relative z-10 min-h-48 lg:min-h-64 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Bottom Giant Wordmark: D'CODE GURUKUL -->
+      <div class="relative z-10 w-full px-gutter-md lg:px-gutter-xl pt-gutter-lg">
+        <svg viewBox="0 0 1300 185" class="w-full h-auto block text-muted-grey" role="img" aria-label="D&#39;CODE GURUKUL">
+          <!-- D -->
+          <path d="M18 16h44c26 0 42 15 42 46v62c0 31-16 46-42 46H18V16zm24 22v110h18c13 0 20-8 20-26V64c0-18-7-26-20-26H42z" fill="currentColor"></path>
+          <!-- Apostrophe -->
+          <path d="M122 16h20l-8 34h-15l3-34z" fill="currentColor"></path>
+          <!-- C -->
+          <path d="M198 14c25 0 40 14 40 42v10h-23V56c0-14-6-21-17-21-12 0-18 8-18 24v68c0 16 6 24 18 24 11 0 17-7 17-21v-14h23v14c0 28-15 42-40 42-26 0-42-15-42-46V60c0-31 16-46 42-46z" fill="currentColor"></path>
+          <!-- Spiral O -->
+          <path d="M302 26c26 0 45 20 45 48 0 34-23 62-56 62-29 0-48-19-48-46 0-27 20-46 46-46 22 0 37 14 37 34 0 18-13 31-31 31-16 0-26-10-26-23 0-12 9-21 22-21 11 0 18 7 18 16 0 9-7 15-16 15-8 0-13-4-13-10" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"></path>
+          <!-- D -->
+          <path d="M368 16h44c26 0 42 15 42 46v62c0 31-16 46-42 46h-44V16zm24 22v110h18c13 0 20-8 20-26V64c0-18-7-26-20-26h-18z" fill="currentColor"></path>
+          <!-- E -->
+          <path d="M472 16h68v22h-44v42h36v22h-36v46h46v22h-70V16z" fill="currentColor"></path>
+
+          <!-- G -->
+          <path d="M636 14c26 0 41 14 41 42v8h-23v-8c0-14-6-21-18-21-12 0-18 8-18 24v68c0 16 6 24 18 24 12 0 18-7 18-22v-22h-19V86h42v42c0 28-15 44-41 44-27 0-42-16-42-46V60c0-31 15-46 42-46z" fill="currentColor"></path>
+          <!-- Stepped / Pixelated U -->
+          <path d="M698 16h24v106h14v18h16v-18h14V16h24v114h-14v16h-14v16h-36v-16h-14v-16h-14V16z" fill="currentColor"></path>
+          <!-- R -->
+          <path d="M810 16h44c25 0 40 13 40 40v14c0 18-8 29-22 34l25 66h-25l-22-61h-16v61h-24V16zm24 22v50h19c12 0 18-6 18-19V57c0-13-6-19-18-19h-19z" fill="currentColor"></path>
+          <!-- U -->
+          <path d="M914 16h24v112c0 15 6 22 18 22s18-7 18-22V16h24v110c0 30-15 46-42 46s-42-16-42-46V16z" fill="currentColor"></path>
+          <!-- K -->
+          <path d="M1018 16h24v68l38-68h26l-37 64 40 90h-26l-30-70-11 18v52h-24V16z" fill="currentColor"></path>
+          <!-- U -->
+          <path d="M1120 16h24v112c0 15 6 22 18 22s18-7 18-22V16h24v110c0 30-15 46-42 46s-42-16-42-46V16z" fill="currentColor"></path>
+          <!-- L -->
+          <path d="M1222 16h24v132h44v22h-68V16z" fill="currentColor"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION A: STUDENT TESTIMONIALS -->
+    <section id="testimonials" class="relative border-t border-outline-variant py-section-sm bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Shishya Voices · Stories</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+              From the Gurukul
+            </h2>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">
+            [Placeholder student stories · Opens in new tab]
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Testimonial Card 1 -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#student-story-placeholder-1" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-md flex items-start gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-gold-accent hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+            <div class="w-16 h-20 shrink-0 bg-surface-container border border-outline rounded-xs flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">person</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase">Photo</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm h-full">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Student Name]</h3>
+                  <span class="material-symbols-outlined text-body-md text-gold-accent shrink-0" aria-hidden="true">open_in_new</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Web Development</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;[One-line student outcome quote placeholder.]&#34;
+              </p>
+            </div>
+          </a>
+
+          <!-- Testimonial Card 2 -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#student-story-placeholder-2" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-md flex items-start gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-gold-accent hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+            <div class="w-16 h-20 shrink-0 bg-surface-container border border-outline rounded-xs flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">person</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase">Photo</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm h-full">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Student Name]</h3>
+                  <span class="material-symbols-outlined text-body-md text-gold-accent shrink-0" aria-hidden="true">open_in_new</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Data Science</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;[One-line student outcome quote placeholder.]&#34;
+              </p>
+            </div>
+          </a>
+
+          <!-- Testimonial Card 3 -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#student-story-placeholder-3" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-md flex items-start gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-gold-accent hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+            <div class="w-16 h-20 shrink-0 bg-surface-container border border-outline rounded-xs flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-lg">person</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase">Photo</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm h-full">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Student Name]</h3>
+                  <span class="material-symbols-outlined text-body-md text-gold-accent shrink-0" aria-hidden="true">open_in_new</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">AI / ML</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;[One-line student outcome quote placeholder.]&#34;
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: FREE YOUTUBE COURSES -->
+    <section id="free-courses" class="relative border-t border-outline-variant py-section-sm bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Open Archive · YouTube</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+              Free YouTube Courses
+            </h2>
+          </div>
+
+          <!-- Track Filter Controls -->
+          <div role="tablist" aria-label="Filter courses by track" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" role="tab" aria-selected="true" data-track-filter="all" class="px-gutter-md py-gutter-xs rounded-sm border border-gold-accent bg-gold-accent text-on-secondary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-track-filter="web" class="px-gutter-md py-gutter-xs rounded-sm border border-outline bg-surface-container-low text-on-surface-variant font-label text-label-lg hover:border-gold-accent hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Web</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-track-filter="data-science" class="px-gutter-md py-gutter-xs rounded-sm border border-outline bg-surface-container-low text-on-surface-variant font-label text-label-lg hover:border-gold-accent hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Data Science</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-track-filter="ai-ml" class="px-gutter-md py-gutter-xs rounded-sm border border-outline bg-surface-container-low text-on-surface-variant font-label text-label-lg hover:border-gold-accent hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">AI/ML</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="youtube-courses-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Video Card 1: Web -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-course-track="web" class="h-full bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-gold-accent">
+            <div>
+              <div class="relative aspect-video bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+                <span class="material-symbols-outlined text-headline-lg text-gold-accent">play_circle</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase">[Thumbnail Placeholder]</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant absolute bottom-2 right-2">
+                  [00:00]
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Web</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Course Title Placeholder]</h3>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Duration: [00:00]</span>
+              <a href="#youtube-course-web" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Watch free</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Video Card 2: Data Science -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-course-track="data-science" class="h-full bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-gold-accent">
+            <div>
+              <div class="relative aspect-video bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+                <span class="material-symbols-outlined text-headline-lg text-gold-accent">play_circle</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase">[Thumbnail Placeholder]</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant absolute bottom-2 right-2">
+                  [00:00]
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Data Science</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Course Title Placeholder]</h3>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Duration: [00:00]</span>
+              <a href="#youtube-course-data-science" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Watch free</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Video Card 3: AI/ML -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-course-track="ai-ml" class="h-full bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-gold-accent">
+            <div>
+              <div class="relative aspect-video bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+                <span class="material-symbols-outlined text-headline-lg text-gold-accent">play_circle</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase">[Thumbnail Placeholder]</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant absolute bottom-2 right-2">
+                  [00:00]
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">AI/ML</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Course Title Placeholder]</h3>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Duration: [00:00]</span>
+              <a href="#youtube-course-ai-ml" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Watch free</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: PARAMPARA (ABOUT / LINEAGE) -->
+    <section id="parampara" data-chapter="parampara" class="relative border-t border-outline-variant py-section-lg bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">02 Parampara · Lineage</span>
+            </div>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance">
+              Ancient Discipline. Modern Systems.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg max-w-prose">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              In the classical gurukul, knowledge was never mass-produced. Shishyas lived close to the craft, questioned every assumption with their acharya, and practiced until theory became instinct.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              D&#39;Code Gurukul brings that rigor to Web Engineering, Data Science, and AI/ML. We cap every cohort at 18 builders per track, replacing passive lecture playlists with daily architectural reviews, live debugging, and first-principles system design.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Pillars Grid -->
+        <div class="mt-gutter-2xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">01 / Sadhana</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Daily Deliberate Practice</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Unbroken rhythm of building</p>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Four hours of focused studio engineering every day—writing compilers, data pipelines, and model evaluators from scratch before touching frameworks.
+              </p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">02 / Samvad</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Socratic Code Reviews</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Direct guru-shishya dialogue</p>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Every pull request is defended in live critique with principal engineers. You learn to justify trade-offs, latency budgets, and failure modes.
+              </p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">03 / Siddhi</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Production Mastery</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Systems shipped under load</p>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Graduate not with toy clones, but with observed, benchmarked production systems deployed to real users and audited by industry peers.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION A2: WHO IS DCG FOR? (STONE-TABLET CARDS) -->
+    <section id="who-is-dcg-for" class="relative border-t border-outline-variant py-section-sm bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Adhikari · Eligibility</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+              Who is DCG for?
+            </h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+            Four archetypes of builders who thrive under structured gurukul discipline.
+          </p>
+        </div>
+
+        <!-- Stone-Tablet Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Tablet 1 -->
+          <article class="h-full bg-surface border border-outline rounded-xs pt-gutter-lg pb-gutter-xl px-gutter-lg flex flex-col justify-between gap-gutter-lg relative">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Tablet 01</span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-accent" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                  <rect x="5" y="3" width="14" height="18" rx="1"></rect>
+                  <line x1="8" y1="8" x2="16" y2="8"></line>
+                  <line x1="8" y1="12" x2="14" y2="12"></line>
+                </svg>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">The Self-Taught Builder</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                You know syntax and can follow tutorials, but want first-principles mastery over architecture, databases, and scale.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase pt-gutter-sm border-t border-outline-variant">
+              Tracks: Web · AI/ML
+            </span>
+          </article>
+
+          <!-- Tablet 2 -->
+          <article class="h-full bg-surface border border-outline rounded-xs pt-gutter-lg pb-gutter-xl px-gutter-lg flex flex-col justify-between gap-gutter-lg relative">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Tablet 02</span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-accent" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">The Career Switcher</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                You bring analytical rigor from another domain and need a disciplined studio to transition into production engineering.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase pt-gutter-sm border-t border-outline-variant">
+              Tracks: Web · Data Science
+            </span>
+          </article>
+
+          <!-- Tablet 3 -->
+          <article class="h-full bg-surface border border-outline rounded-xs pt-gutter-lg pb-gutter-xl px-gutter-lg flex flex-col justify-between gap-gutter-lg relative">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Tablet 03</span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-accent" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                  <polygon points="12,3 21,19 3,19"></polygon>
+                </svg>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">The Final-Year Student</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                You refuse rote campus prep and want to graduate with live, benchmarked systems reviewed by principal engineers.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase pt-gutter-sm border-t border-outline-variant">
+              Tracks: All 3 Disciplines
+            </span>
+          </article>
+
+          <!-- Tablet 4 -->
+          <article class="h-full bg-surface border border-outline rounded-xs pt-gutter-lg pb-gutter-xl px-gutter-lg flex flex-col justify-between gap-gutter-lg relative">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Tablet 04</span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-gold-accent" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16"></rect>
+                  <line x1="12" y1="4" x2="12" y2="20"></line>
+                </svg>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">The Early Founder</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                You are shipping a technical product and need deep full-stack or applied AI fluency to architect and lead it yourself.
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase pt-gutter-sm border-t border-outline-variant">
+              Tracks: Web · AI/ML
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: ADHIKARI (PROGRAMS) -->
+    <section id="adhikari" data-chapter="adhikari" class="relative border-t border-outline-variant py-section-lg bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-2xl">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">03 Adhikari · Programs</span>
+            </div>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance">
+              Three Disciplines of Mastery
+            </h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+            Each track is an immersive, mentor-led residency designed to take committed builders from fundamentals to architectural fluency.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Track 01: Web Development -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xl transition-colors duration-state-change hover:border-gold-accent">
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Track 01 · 24 Weeks</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">Web Development</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Full-Stack Systems &amp; Distributed Architecture</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Master browser internals, TypeScript, React, Node/Go backends, relational database tuning, and resilient cloud orchestration.
+              </p>
+              <ul class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">01 · Core Runtime &amp; DOM</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 1–8</span>
+                </li>
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">02 · Distributed APIs &amp; SQL</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 9–16</span>
+                </li>
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">03 · Scale &amp; Observability</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 17–24</span>
+                </li>
+              </ul>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">18 Seats · Live</span>
+              <a href="#prashna" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Request Syllabus</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Track 02: Data Science -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xl transition-colors duration-state-change hover:border-gold-accent">
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Track 02 · 24 Weeks</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">Data Science</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Statistical Modeling &amp; Analytical Pipelines</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Build rigor in probability, causal inference, warehouse engineering, experimentation platforms, and executive decision systems.
+              </p>
+              <ul class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">01 · Math &amp; Statistical Rigor</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 1–8</span>
+                </li>
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">02 · Lakehouse &amp; dbt Systems</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 9–16</span>
+                </li>
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">03 · Causal Inference &amp; ML</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 17–24</span>
+                </li>
+              </ul>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">18 Seats · Live</span>
+              <a href="#prashna" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Request Syllabus</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Track 03: AI & ML -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-xl transition-colors duration-state-change hover:border-gold-accent">
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Track 03 · 28 Weeks</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">AI &amp; Machine Learning</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Deep Learning, Fine-Tuning &amp; Agent Systems</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Implement neural networks from autograd up, fine-tune foundation models, design eval harnesses, and serve low-latency inference.
+              </p>
+              <ul class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">01 · Autograd &amp; Transformers</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 1–10</span>
+                </li>
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">02 · Alignment &amp; Fine-Tuning</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 11–20</span>
+                </li>
+                <li class="flex items-center justify-between font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">03 · Evals &amp; GPU Inference</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Wks 21–28</span>
+                </li>
+              </ul>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">18 Seats · Live</span>
+              <a href="#prashna" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Request Syllabus</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: VIVEKA (MENTORS & PROCESS) -->
+    <section id="viveka" data-chapter="viveka" class="relative border-t border-outline-variant py-section-lg bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <!-- Mentors Subsection -->
+        <div class="flex flex-col gap-gutter-md mb-gutter-2xl">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">04 Viveka · Acharyas</span>
+          </div>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance">
+            Guided by Practicing Architects
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xl text-pretty">
+            No career lecturers. Every mentor at D&#39;Code Gurukul actively builds and ships high-scale production systems.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch mb-section-sm">
+          <!-- Mentor 1 -->
+          <article class="h-full bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Web Engineering</span>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-outline" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="4"></circle>
+                </svg>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Acharya Raghavendra Rao</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Principal Systems Architect · 14 yrs building payment ledgers and distributed consensus engines.
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Focus: Distributed Systems &amp; Storage</span>
+            </div>
+          </article>
+
+          <!-- Mentor 2 -->
+          <article class="h-full bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">AI &amp; Machine Learning</span>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-outline" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                  <polygon points="12,3 21,19 3,19"></polygon>
+                  <circle cx="12" cy="14" r="2.5"></circle>
+                </svg>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Vidushi Meera Kulkarni</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Staff ML Researcher · 11 yrs in multilingual foundation models, alignment, and inference optimization.
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Focus: Transformers &amp; Model Evals</span>
+            </div>
+          </article>
+
+          <!-- Mentor 3 -->
+          <article class="h-full bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Data Science</span>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-outline" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16"></rect>
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                  <line x1="12" y1="4" x2="12" y2="20"></line>
+                </svg>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Acharya Siddharth Nair</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Lead Data Architect · 12 yrs designing real-time telemetry, causal experimentation, and ML feature stores.
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Focus: Causal Inference &amp; Lakehouses</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Process Subsection -->
+        <div id="process" class="border-t border-outline-variant pt-section-sm">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">The Gurukul Method</span>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase mt-gutter-xs">
+                Four Stages of Initiation
+              </h3>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Structured 24–28 Week Progression</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">01 · Pariksha</span>
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Diagnostic Entry</h4>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                A 45-minute problem-solving conversation to assess curiosity, logic, and readiness for deep work.
+              </p>
+            </div>
+            <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">02 · Abhyasa</span>
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Daily Build Sprints</h4>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Uninterrupted studio blocks where every concept is proven in running, tested code before moving forward.
+              </p>
+            </div>
+            <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">03 · Shastrartha</span>
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Architecture Defense</h4>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Weekly live defense of your system diagrams, schema choices, and model benchmarks before your acharya.
+              </p>
+            </div>
+            <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">04 · Diksha</span>
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Capstone &amp; Placement</h4>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Launch a production-grade engineering artifact and interview directly with partner engineering teams.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: PROJECTS THAT HELPED OUR STUDENTS -->
+    <section id="student-projects" class="relative border-t border-outline-variant py-section-lg bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-2xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Kriya · Proof of Work</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+              Projects That Helped Our Students
+            </h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+            Every builder graduates with observed production artifacts built to solve real architectural bottlenecks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Project 1: Web -->
+          <article class="h-full bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj-0jg6CdZF0QUuM4S_XrH4IuanGlShJEdx8YJXn6lt6V-hcb8RcQkvkIOSl7urL7Hy41s3CMK57xb32oMkMAGZZWZJURX1rGI_829rhTP8g9lwW_8EkuHPgtyeJFepo_Ub6nGWwP7RsJ8T5qhKWvneGKQn9YSb8pc8jQfHB5HaaaUPawANKU31FrE3Kmi17riaIFtZolDE-KHByNy77y3ce_30uyMydJaaZTUf1YghMYBda8" alt="Distributed Task Queue architectural visualization" class="w-full aspect-video object-cover border-b border-outline-variant" data-stitch-original-src="e6fa809dd2dfb3f2===../../images/project_web.jpg">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Web Engineering</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Distributed Job Scheduler</h3>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface uppercase">Problem</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Preventing duplicate webhook deliveries and silent worker crashes across multi-region background queues.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">TypeScript</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">PostgreSQL</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">Redis</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">Docker</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase block mb-gutter-xs">What the student learned</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Idempotency keys, lease-based heartbeats, and dead-letter recovery under simulated network partitions.
+              </p>
+            </footer>
+          </article>
+
+          <!-- Project 2: Data Science -->
+          <article class="h-full bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAILfG8E8i-8YwdJGQECYajTIPw5V0d61If4Nb1KYYw0G-4x7i9jslfBX2aUkSINNj2E-k6sRwxX1iJpYoU5sKzbvzQYOUFW7ytLRdJOoaSvJigi68BIlYgByW3KKXGKZDM4xxLouJPsKlspYpxyH8Z-68RXax-V-hwLPc8KYhoQrUViW8fG6Tx3Iyl7WKf_RE82sBwRYaue9F3OIIll3Ibfze7XLzzFAO-EWqyhtEGz8poqTBj" alt="Incremental Data Lineage and Analytical Pipeline schematic" class="w-full aspect-video object-cover border-b border-outline-variant" data-stitch-original-src="af91db0603cd1427===../../images/project_data.jpg">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Data Science</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Causal Churn &amp; Cohort Engine</h3>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface uppercase">Problem</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Separating true product retention drivers from seasonal noise in noisy multi-tenant SaaS event streams.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">Python</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">dbt</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">DuckDB</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">Airflow</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase block mb-gutter-xs">What the student learned</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Propensity matching, late-arriving event watermarks, and automated data quality contracts.
+              </p>
+            </footer>
+          </article>
+
+          <!-- Project 3: AI/ML -->
+          <article class="h-full bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDULVOI6nO4Y5IetAQtjtaVys-I6J1Q2EwzjU4wetUbXsIyv_tc8NGAG1nvtY_VQ-ZJMSz2mi1YcbQSPPd71rhHYjjHASmE0mt75iECNlmf1jvIUOMziZcF0HeQpWl8TGkvm6qq--rbgYUs78QBFuWiOOKFmMcpqJ3o40-dGDYIDvUlc-lLHoJzWS-ZcqMDPvldbRKP-qI2wtteBuld7q6Ms9gnG56hN727SZ-A-OzBIqDaM6Q" alt="Neural attention matrix and inference latency visualization" class="w-full aspect-video object-cover border-b border-outline-variant" data-stitch-original-src="5d064b1a29476913===../../images/project_aiml.jpg">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">AI &amp; Machine Learning</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Evaluated Domain RAG Router</h3>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface uppercase">Problem</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Eliminating hallucinated citations and high tail latency in dense technical documentation retrieval.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">PyTorch</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">vLLM</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">FastAPI</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">Qdrant</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase block mb-gutter-xs">What the student learned</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Hybrid BM25-vector reranking, deterministic eval harnesses, and KV-cache quantization trade-offs.
+              </p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: WHY YOU SHOULD JOIN / WHY YOU SHOULDN'T -->
+    <section id="why-join" class="relative border-t border-outline-variant py-section-sm bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Satya · Honest Fit</span>
+          </div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+            Why You Should Join — And Why You Shouldn&#39;t
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Column 1: Why you should join -->
+          <div class="h-full bg-surface-container-low border border-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Why you should join</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Aligned</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-gold-accent shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  You want direct, unvarnished code critiques from practicing principal architects rather than automated grading.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-gold-accent shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  You are ready to commit to daily 4-hour studio blocks and defend your architectural decisions live.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-gold-accent shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  You prefer understanding how systems work under the hood before reaching for high-level abstractions.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-gold-accent shrink-0 mt-0.5" aria-hidden="true">check</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  You thrive in small, quiet cohorts of 18 focused peers rather than crowded 500-person webinars.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Why you shouldn't -->
+          <div class="h-full bg-surface-container-low border border-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Why you shouldn&#39;t</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">Not a Fit</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">close</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  You are looking for pre-recorded video playlists you can watch passively at 2x speed on weekends.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">close</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  You want a &#34;guaranteed job&#34; marketing promise without putting in the daily engineering hours.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">close</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  You only want a completion certificate for a resume rather than a portfolio of defended systems.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">close</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  You are uncomfortable having your code questioned and refactored in front of your mentor and peers.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: COMPANY LOGO SLIDER (TOOLS WE LEARN) -->
+    <section id="tools-slider" class="relative border-t border-outline-variant py-section-sm bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Ecosystem · Stack</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+              Companies Whose Tools We Learn
+            </h2>
+          </div>
+
+          <!-- Slider Controls: Prev, Pause/Play, Next -->
+          <div class="flex items-center gap-gutter-xs" aria-label="Logo slider controls">
+            <button id="logo-prev-btn" type="button" aria-label="Previous tools" class="inline-flex items-center justify-center w-9 h-9 bg-surface border border-outline rounded-sm text-on-surface hover:border-gold-accent hover:text-gold-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span class="material-symbols-outlined text-body-lg">chevron_left</span>
+            </button>
+            <button id="logo-pause-btn" type="button" aria-label="Pause automatic scroll" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 bg-surface border border-outline rounded-sm text-on-surface hover:border-gold-accent hover:text-gold-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span id="logo-pause-icon" class="material-symbols-outlined text-body-lg">pause</span>
+            </button>
+            <button id="logo-next-btn" type="button" aria-label="Next tools" class="inline-flex items-center justify-center w-9 h-9 bg-surface border border-outline rounded-sm text-on-surface hover:border-gold-accent hover:text-gold-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span class="material-symbols-outlined text-body-lg">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Focusable & Swipeable Logo Track -->
+        <div id="logo-slider-track" tabindex="0" role="region" aria-label="Companies whose tools we learn. Use left and right arrow keys or swipe to scroll." class="flex items-stretch gap-gutter-md overflow-x-auto pb-gutter-sm cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent" style="scrollbar-width: none;">
+          <div class="shrink-0 w-44 bg-surface border border-outline-variant rounded-sm py-gutter-lg px-gutter-md flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">Vercel</span>
+          </div>
+          <div class="shrink-0 w-44 bg-surface border border-outline-variant rounded-sm py-gutter-lg px-gutter-md flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">PostgreSQL</span>
+          </div>
+          <div class="shrink-0 w-44 bg-surface border border-outline-variant rounded-sm py-gutter-lg px-gutter-md flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">Docker</span>
+          </div>
+          <div class="shrink-0 w-44 bg-surface border border-outline-variant rounded-sm py-gutter-lg px-gutter-md flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">PyTorch</span>
+          </div>
+          <div class="shrink-0 w-44 bg-surface border border-outline-variant rounded-sm py-gutter-lg px-gutter-md flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">Hugging Face</span>
+          </div>
+          <div class="shrink-0 w-44 bg-surface border border-outline-variant rounded-sm py-gutter-lg px-gutter-md flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">dbt Labs</span>
+          </div>
+          <div class="shrink-0 w-44 bg-surface border border-outline-variant rounded-sm py-gutter-lg px-gutter-md flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">Cloudflare</span>
+          </div>
+          <div class="shrink-0 w-44 bg-surface border border-outline-variant rounded-sm py-gutter-lg px-gutter-md flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-gold-accent transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">Snowflake</span>
+          </div>
+        </div>
+
+        <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant mt-gutter-md">
+          Logos do not indicate placements or partnerships.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION E: HOW WE DIFFER (COMPARISON TABLE) -->
+    <section id="how-we-differ" class="relative border-t border-outline-variant py-section-lg bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Viveka · Comparison</span>
+          </div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+            How We Differ
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Comparison Row 1: Cohort Size -->
+          <div class="border border-outline-variant rounded-sm bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline-variant pb-gutter-xs">Cohort Size</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">D&#39;Code Gurukul (DCG)</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Capped at 18 builders per track for direct mentorship.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant/60">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">Typical Coaching</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Large 200–500 student batches with minimal 1:1 time.</p>
+            </div>
+          </div>
+
+          <!-- Comparison Row 2: Pedagogy -->
+          <div class="border border-outline-variant rounded-sm bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline-variant pb-gutter-xs">Pedagogy</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">D&#39;Code Gurukul (DCG)</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">First-principles systems built from scratch before frameworks.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant/60">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">Typical Coaching</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Syntax walkthroughs and copy-paste tutorial clones.</p>
+            </div>
+          </div>
+
+          <!-- Comparison Row 3: Code Review -->
+          <div class="border border-outline-variant rounded-sm bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline-variant pb-gutter-xs">Code Review</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">D&#39;Code Gurukul (DCG)</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Live Socratic architecture defense with principal engineers.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant/60">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">Typical Coaching</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Automated test-case pass/fail or brief TA comments.</p>
+            </div>
+          </div>
+
+          <!-- Comparison Row 4: Projects -->
+          <div class="border border-outline-variant rounded-sm bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline-variant pb-gutter-xs">Projects</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">D&#39;Code Gurukul (DCG)</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Benchmarked, observable production systems with failure testing.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant/60">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">Typical Coaching</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Generic CRUD apps and standard Kaggle notebook templates.</p>
+            </div>
+          </div>
+
+          <!-- Comparison Row 5: Accountability -->
+          <div class="border border-outline-variant rounded-sm bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline-variant pb-gutter-xs">Accountability</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">D&#39;Code Gurukul (DCG)</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Daily 4-hour studio rhythm and weekly milestone reviews.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant/60">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">Typical Coaching</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Self-paced recorded videos with low completion rates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION A3: GOOGLE REVIEWS (PLACEHOLDERS ONLY) -->
+    <section id="google-reviews" class="relative border-t border-outline-variant py-section-sm bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <!-- Rating Summary Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Verified Feedback · Google</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+              Google Reviews
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-lg bg-surface border border-outline-variant rounded-sm px-gutter-lg py-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">[0.0]</span>
+              <div class="flex items-center gap-gutter-xs text-gold-accent" aria-label="Placeholder star rating">
+                <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">[000+ Reviews Placeholder]</span>
+            <a href="#google-reviews-external" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Read on Google</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Review Cards Grid (Placeholders Only) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Reviewer Name]</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">[Date]</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-gold-accent" aria-hidden="true">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;[Google review text placeholder — authentic student review copy goes here.]&#34;
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">[Track Placeholder]</span>
+              <a href="#google-review-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read on Google</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <article class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Reviewer Name]</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">[Date]</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-gold-accent" aria-hidden="true">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;[Google review text placeholder — authentic student review copy goes here.]&#34;
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">[Track Placeholder]</span>
+              <a href="#google-review-2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read on Google</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <article class="h-full bg-surface border border-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">[Reviewer Name]</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">[Date]</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-gold-accent" aria-hidden="true">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                &#34;[Google review text placeholder — authentic student review copy goes here.]&#34;
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">[Track Placeholder]</span>
+              <a href="#google-review-3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read on Google</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B2: FAQ ACCORDION -->
+    <section id="faq" class="relative border-t border-outline-variant py-section-lg bg-surface">
+      <div class="max-w-4xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Jijnasa · Questions</span>
+          </div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="border-t border-outline-variant divide-y divide-outline-variant">
+          <!-- FAQ Item 1 (Expanded by default) -->
+          <div class="py-gutter-md">
+            <button type="button" aria-expanded="true" aria-controls="faq-panel-1" data-faq-trigger class="w-full flex items-center justify-between gap-gutter-md text-left py-gutter-xs focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                How is D&#39;Code Gurukul different from a typical coding bootcamp?
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-gold-accent shrink-0" data-faq-icon aria-hidden="true">remove</span>
+            </button>
+            <div id="faq-panel-1" data-faq-panel class="pt-gutter-sm pr-gutter-xl">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Every cohort is capped at 18 builders per track, led by practicing principal architects. Instead of passive video playlists, you spend daily studio blocks building systems from first principles and defending your code live.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="py-gutter-md">
+            <button type="button" aria-expanded="false" aria-controls="faq-panel-2" data-faq-trigger class="w-full flex items-center justify-between gap-gutter-md text-left py-gutter-xs focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                What prerequisites do I need before applying?
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0" data-faq-icon aria-hidden="true">add</span>
+            </button>
+            <div id="faq-panel-2" data-faq-panel class="pt-gutter-sm pr-gutter-xl hidden">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                You should be comfortable writing basic functions and loops in at least one language (JavaScript, Python, or C++/Java). Our diagnostic conversation assesses problem-solving clarity rather than memorized trivia.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="py-gutter-md">
+            <button type="button" aria-expanded="false" aria-controls="faq-panel-3" data-faq-trigger class="w-full flex items-center justify-between gap-gutter-md text-left py-gutter-xs focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                How much time per week does the program require?
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0" data-faq-icon aria-hidden="true">add</span>
+            </button>
+            <div id="faq-panel-3" data-faq-panel class="pt-gutter-sm pr-gutter-xl hidden">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Plan for 4 focused hours daily across live studio sessions, independent system building, and weekly Socratic architecture reviews.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="py-gutter-md">
+            <button type="button" aria-expanded="false" aria-controls="faq-panel-4" data-faq-trigger class="w-full flex items-center justify-between gap-gutter-md text-left py-gutter-xs focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Are sessions live or pre-recorded?
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0" data-faq-icon aria-hidden="true">add</span>
+            </button>
+            <div id="faq-panel-4" data-faq-panel class="pt-gutter-sm pr-gutter-xl hidden">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                All core studio sessions, code reviews, and architecture defenses are conducted live with your acharya—either in person at our Bengaluru studio or in our live global cohort room.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 5 -->
+          <div class="py-gutter-md">
+            <button type="button" aria-expanded="false" aria-controls="faq-panel-5" data-faq-trigger class="w-full flex items-center justify-between gap-gutter-md text-left py-gutter-xs focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                What happens after I submit my application?
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0" data-faq-icon aria-hidden="true">add</span>
+            </button>
+            <div id="faq-panel-5" data-faq-panel class="pt-gutter-sm pr-gutter-xl hidden">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                You will be invited to a 45-minute diagnostic conversation with a track mentor to discuss your goals, review a small engineering problem together, and confirm cohort fit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: PRASHNA (JOIN GURUKUL / INQUIRY) -->
+    <section id="prashna" data-chapter="prashna" class="relative border-t border-outline-variant py-section-lg bg-surface-container-low overflow-hidden">
+      <!-- Subtle Concentric Temple Geometry SVG -->
+      <svg viewBox="0 0 800 400" class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl text-outline-variant opacity-50" fill="none" stroke="currentColor" stroke-width="0.75" aria-hidden="true">
+        <circle cx="400" cy="200" r="180"></circle>
+        <circle cx="400" cy="200" r="130"></circle>
+        <circle cx="400" cy="200" r="80"></circle>
+        <line x1="160" y1="200" x2="640" y2="200"></line>
+        <line x1="400" y1="10" x2="400" y2="390"></line>
+      </svg>
+
+      <div class="relative z-10 max-w-3xl mx-auto px-gutter-lg text-center flex flex-col items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">05 Prashna · Admissions</span>
+        </div>
+
+        <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance">
+          Step Across the Threshold
+        </h2>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">
+          Applications are open for Cohort V across Web Development, Data Science, and AI/ML. Admissions are rolling and capped at 18 builders per track.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button id="apply-cohort-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-md bg-primary text-on-primary pl-gutter-md pr-gutter-xs py-gutter-xs rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-accent hover:text-on-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+            <span data-design-text-token="label-lg">Apply for Cohort V</span>
+            <span class="inline-flex items-center justify-center w-7 h-7 bg-charcoal text-off-white rounded-xs" aria-hidden="true">
+              <span class="material-symbols-outlined text-body-md">north_east</span>
+            </span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="discourse-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm bg-transparent text-on-surface border border-outline px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-gold-accent hover:text-gold-accent focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+            <span class="material-symbols-outlined text-body-md text-gold-accent" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Download Prospectus</span>
+          </button>
+        </div>
+
+        <p id="admissions-status" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant pt-gutter-sm">
+          Cohort V begins March 15, 2027 · Bengaluru &amp; Live Global Studio
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer class="border-t border-outline-variant bg-surface py-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-2xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-2xl border-b border-outline-variant">
+        <!-- Wordmark & Final Join Gurukul Call -->
+        <div class="md:col-span-5 flex flex-col items-start gap-gutter-lg">
+          <a href="#torana" class="inline-flex items-center text-on-surface hover:text-gold-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent" aria-label="D&#39;Code Gurukul Home">
+            <svg viewBox="0 0 210 24" class="h-5 w-auto fill-current" aria-hidden="true">
+              <text x="0" y="18" font-family="&#39;Barlow Condensed&#39;, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">D&#39;C</text>
+              <path d="M27 12c0-4.2 3.1-7.2 7-7.2 3.9 0 6.8 2.9 6.8 6.8 0 3.5-2.5 6.1-5.8 6.1-2.9 0-5.1-2-5.1-4.6 0-2.3 1.7-4 3.9-4 1.8 0 3.1 1.2 3.1 2.8 0 1.3-1 2.3-2.3 2.3-1 0-1.8-.7-1.8-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <text x="44" y="18" font-family="&#39;Barlow Condensed&#39;, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">DE GURUKUL</text>
+            </svg>
+          </a>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+            Ancient gurukul discipline meets modern engineering craft. Cohorts in Web Development, Data Science, and AI/ML.
+          </p>
+          <!-- COMPONENT: button-primary -->
+          <a href="#prashna" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-md bg-primary text-on-primary pl-gutter-md pr-gutter-xs py-gutter-xs rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-accent hover:text-on-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-accent">
+            <span data-design-text-token="label-lg">Join Gurukul</span>
+            <span class="inline-flex items-center justify-center w-7 h-7 bg-charcoal text-off-white rounded-xs" aria-hidden="true">
+              <span class="material-symbols-outlined text-body-md">north_east</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-2 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Explore</span>
+          <nav aria-label="Footer navigation" class="flex flex-col gap-gutter-sm">
+            <a href="#parampara" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">About</span>
+            </a>
+            <a href="#adhikari" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Programs</span>
+            </a>
+            <a href="#viveka" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Mentors</span>
+            </a>
+            <a href="#process" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Process</span>
+            </a>
+            <a href="#google-reviews" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reviews</span>
+            </a>
+            <a href="#faq" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">FAQ</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Contact -->
+        <div class="md:col-span-3 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Contact</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="mailto:admissions@dcodegurukul.in" class="font-body text-body-md text-on-surface hover:text-gold-accent transition-colors duration-state-change">
+              <span data-design-text-token="body-md">admissions@dcodegurukul.in</span>
+            </a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Bengaluru · Live Global Studio
+            </p>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">
+              Mon – Sat · 09:00 – 19:00 IST
+            </p>
+          </div>
+        </div>
+
+        <!-- Socials -->
+        <div class="md:col-span-2 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-gold-accent uppercase">Socials</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">YouTube</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">GitHub</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">LinkedIn</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-gold-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">X</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Row -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+          © 2027 D&#39;Code Gurukul · All Rights Reserved
+        </span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+          Discipline · Inquiry · Craft
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Chapter Rail & Ambient Sound State Script -->
+  <script>
+    (function () {
+      var soundBtn = document.getElementById('sound-toggle-btn');
+      var soundIcon = document.getElementById('sound-toggle-icon');
+      var isSoundOn = false;
+
+      if (soundBtn && soundIcon) {
+        soundBtn.addEventListener('click', function () {
+          isSoundOn = !isSoundOn;
+          soundBtn.setAttribute('aria-pressed', String(isSoundOn));
+          soundIcon.textContent = isSoundOn ? 'volume_up' : 'volume_off';
+        });
+      }
+
+      var statusEl = document.getElementById('admissions-status');
+      var applyBtn = document.getElementById('apply-cohort-btn');
+      var discourseBtn = document.getElementById('discourse-btn');
+
+      if (applyBtn && statusEl) {
+        applyBtn.addEventListener('click', function () {
+          statusEl.textContent = 'Cohort V Application Portal · Seats allocated by diagnostic interview.';
+        });
+      }
+
+      if (discourseBtn && statusEl) {
+        discourseBtn.addEventListener('click', function () {
+          statusEl.textContent = '2027 Curriculum Prospectus · Covers Web, Data Science & AI/ML tracks.';
+        });
+      }
+
+      var mobileChapterLabel = document.getElementById('mobile-chapter-label');
+      var mobileChapterProgress = document.getElementById('mobile-chapter-progress');
+      var sections = document.querySelectorAll('section[data-chapter]');
+      var chapterMeta = {
+        torana: { label: '01 Torana', pct: '20%' },
+        parampara: { label: '02 Parampara', pct: '40%' },
+        adhikari: { label: '03 Adhikari', pct: '60%' },
+        viveka: { label: '04 Viveka', pct: '80%' },
+        prashna: { label: '05 Prashna', pct: '100%' }
+      };
+
+      function setActiveChapter(id) {
+        var meta = chapterMeta[id];
+        if (!meta) return;
+        if (mobileChapterLabel) mobileChapterLabel.textContent = meta.label;
+        if (mobileChapterProgress) mobileChapterProgress.style.width = meta.pct;
+      }
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveChapter(entry.target.getAttribute('data-chapter'));
+            }
+          });
+        }, { threshold: 0.25 });
+
+        sections.forEach(function (section) {
+          observer.observe(section);
+        });
+      }
+
+      var filterButtons = document.querySelectorAll('[data-track-filter]');
+      var courseCards = document.querySelectorAll('[data-course-track]');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selectedTrack = btn.getAttribute('data-track-filter');
+
+          filterButtons.forEach(function (otherBtn) {
+            var isSelected = otherBtn === btn;
+            otherBtn.setAttribute('aria-selected', String(isSelected));
+            otherBtn.classList.toggle('bg-gold-accent', isSelected);
+            otherBtn.classList.toggle('text-on-secondary', isSelected);
+            otherBtn.classList.toggle('border-gold-accent', isSelected);
+            otherBtn.classList.toggle('bg-surface-container-low', !isSelected);
+            otherBtn.classList.toggle('text-on-surface-variant', !isSelected);
+            otherBtn.classList.toggle('border-outline', !isSelected);
+          });
+
+          courseCards.forEach(function (card) {
+            var cardTrack = card.getAttribute('data-course-track');
+            var visible = selectedTrack === 'all' || cardTrack === selectedTrack;
+            card.classList.toggle('hidden', !visible);
+          });
+        });
+      });
+
+      var logoTrack = document.getElementById('logo-slider-track');
+      var logoPrev = document.getElementById('logo-prev-btn');
+      var logoNext = document.getElementById('logo-next-btn');
+      var logoPause = document.getElementById('logo-pause-btn');
+      var logoPauseIcon = document.getElementById('logo-pause-icon');
+
+      if (logoTrack) {
+        var isPaused = false;
+        var stepSize = 200;
+
+        function scrollTrack(delta) {
+          logoTrack.scrollBy({ left: delta, behavior: 'smooth' });
+        }
+
+        if (logoPrev) {
+          logoPrev.addEventListener('click', function () { scrollTrack(-stepSize); });
+        }
+        if (logoNext) {
+          logoNext.addEventListener('click', function () { scrollTrack(stepSize); });
+        }
+        if (logoPause && logoPauseIcon) {
+          logoPause.addEventListener('click', function () {
+            isPaused = !isPaused;
+            logoPause.setAttribute('aria-pressed', String(isPaused));
+            logoPause.setAttribute('aria-label', isPaused ? 'Resume automatic scroll' : 'Pause automatic scroll');
+            logoPauseIcon.textContent = isPaused ? 'play_arrow' : 'pause';
+          });
+        }
+
+        logoTrack.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            scrollTrack(stepSize);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            scrollTrack(-stepSize);
+          }
+        });
+
+        var isDragging = false;
+        var startX = 0;
+        var startScrollLeft = 0;
+
+        logoTrack.addEventListener('pointerdown', function (e) {
+          isDragging = true;
+          startX = e.pageX - logoTrack.offsetLeft;
+          startScrollLeft = logoTrack.scrollLeft;
+        });
+        logoTrack.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          e.preventDefault();
+          var x = e.pageX - logoTrack.offsetLeft;
+          logoTrack.scrollLeft = startScrollLeft - (x - startX);
+        });
+        logoTrack.addEventListener('pointerup', function () { isDragging = false; });
+        logoTrack.addEventListener('pointerleave', function () { isDragging = false; });
+
+        setInterval(function () {
+          if (isPaused || isDragging || document.activeElement === logoTrack) return;
+          if (logoTrack.scrollLeft + logoTrack.clientWidth >= logoTrack.scrollWidth - 4) {
+            logoTrack.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            logoTrack.scrollBy({ left: stepSize, behavior: 'smooth' });
+          }
+        }, 3200);
+      }
+
+      var faqTriggers = document.querySelectorAll('[data-faq-trigger]');
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+          var panelId = trigger.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+          var icon = trigger.querySelector('[data-faq-icon]');
+
+          trigger.setAttribute('aria-expanded', String(!isExpanded));
+          if (panel) {
+            panel.classList.toggle('hidden', isExpanded);
+          }
+          if (icon) {
+            icon.textContent = isExpanded ? 'add' : 'remove';
+            icon.classList.toggle('text-gold-accent', !isExpanded);
+            icon.classList.toggle('text-on-surface-variant', isExpanded);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
